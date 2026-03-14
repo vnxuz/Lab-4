@@ -1,0 +1,117 @@
+import java.util.*; 
+import java.util.regex.*;
+
+public class StudentValidatorLab {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        // =====================================================
+        // PART 1 — NAME VALIDATION (String + Regex)
+        // =====================================================
+
+        // STEP 1: Ask user to enter full name
+        System.out.print("Enter full name: ");
+        String fullName = scanner.nextLine();
+
+        // STEP 2: Validate name (letters and spaces only)
+        if (fullName.matches("[a-zA-Z ]+")) {
+            System.out.println("Valid name.");
+        } else {
+            System.out.println("Invalid name. Only letters and spaces allowed.");
+        }
+
+
+        // =====================================================
+        // PART 2 — STUDENT ID VALIDATION
+        // Format: S-1234
+        // =====================================================
+
+        // STEP 3: Ask user to enter student ID
+        System.out.print("Enter student ID (S-1234): ");
+        String studentID = scanner.nextLine();
+
+        // STEP 4: Validate format using regex
+        if (studentID.matches("S-\\d{4}")) {
+            System.out.println("Valid student ID.");
+        } else {
+            System.out.println("Invalid student ID format.");
+        }
+
+
+        // =====================================================
+        // PART 3 — EMAIL VALIDATION
+        // =====================================================
+
+        // STEP 5: Ask user to enter email
+        System.out.print("Enter email: ");
+        String email = scanner.nextLine();
+
+        // STEP 6: Validate email format
+        if (email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            System.out.println("Valid email.");
+        } else {
+            System.out.println("Invalid email format.");
+        }
+
+
+        // =====================================================
+        // PART 4 — SENTENCE PROCESSING
+        // =====================================================
+
+        // STEP 7: Ask user to enter a sentence
+        System.out.print("Enter a sentence: ");
+        String sentence = scanner.nextLine();
+
+        // STEP 8: Count vowels
+        int vowelCount = 0;
+        for (char c : sentence.toLowerCase().toCharArray()) {
+            if ("aeiou".indexOf(c) != -1) {
+                vowelCount++;
+            }
+        }
+        System.out.println("Number of vowels: " + vowelCount);
+
+        // STEP 9: Reverse sentence
+        String reversed = new StringBuilder(sentence).reverse().toString();
+        System.out.println("Reversed sentence: " + reversed);
+
+        // STEP 10: Replace digits with '*'
+        String replaced = sentence.replaceAll("\\d", "*");
+        System.out.println("Digits replaced: " + replaced);
+
+
+        // =====================================================
+        // PART 5 — TOKENIZING
+        // =====================================================
+
+        // STEP 11: Split courses
+        String courses = "Math,Science,Java,English";
+        String[] courseList = courses.split(",");
+
+        System.out.println("Courses:");
+        for (String course : courseList) {
+            System.out.println(course);
+        }
+
+
+        // =====================================================
+        // PART 6 — PATTERN & MATCHER
+        // =====================================================
+
+        // STEP 12: Extract numbers
+        String text = "Invoice number is 4567 and total is 890";
+
+        Pattern pattern = Pattern.compile("\\d+");
+        Matcher matcher = pattern.matcher(text);
+
+        System.out.println("Numbers found:");
+        while (matcher.find()) {
+            System.out.println(matcher.group());
+        }
+
+        scanner.close();
+    }
+}
+
